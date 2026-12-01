@@ -1,6 +1,9 @@
 <div align="center">
 
-<picture><source media="(max-width: 600px)" srcset="assets/cmc-banner-mobile.svg"><img src="assets/cmc-banner.svg" width="100%" alt="CMC Infrastructure Toolkit. Deployment, administration and support of an 850+ workstation campus."></picture>
+<picture>
+  <source media="(max-width: 600px)" srcset="assets/cmc-banner-mobile.svg">
+  <img src="assets/cmc-banner.svg" width="100%" alt="CMC Infrastructure Toolkit. Deployment, administration and support of an 850+ workstation campus.">
+</picture>
 
 <img src="https://img.shields.io/badge/POWERSHELL-8%20SCRIPTS-fbefd5?style=for-the-badge&labelColor=7d0000" alt="8 PowerShell scripts">
 <img src="https://img.shields.io/badge/ACTIVE%20DIRECTORY-GPO%20DRIVEN-ffd98a?style=for-the-badge&labelColor=7d0000" alt="Active Directory, GPO driven">
@@ -29,21 +32,6 @@ The scripts and docs come from the full internship report,
 [`Rapport_Stage_CMC.pdf`](Rapport_Stage_CMC.pdf) (French, sanitized). Each script header
 names the report chapter and PDF page it comes from. Nothing here goes beyond what the report describes.
 
-> **What is real code and what is reconstructed.** In the report, only `Join-Domain.ps1` has its full code (Annex A.1). The other scripts are reconstructed from report text and snippets, and say so in their headers. Test them in a lab before any real use.
-
-> **Note on the PDF.** Rapport_Stage_CMC.pdf is the original as submitted. It says 650 workstations and names supervisors. Repo text uses the corrected 850+ workstations, confirmed by the author on 27 Nov 2026. The PDF was left unchanged on purpose.
-
-> **Sanitized for publication.** Every real identifier has been replaced by a
-> placeholder. Adapt them to your own environment before use.
->
-> | Real data | Placeholder |
-> |-----------|-------------|
-> | Domain name | `domain.local` |
-> | Domain controller IP | `192.0.2.10` (TEST-NET-1) |
-> | Server hostname | `SRV-DC01` |
-> | Account names | `TECH_ADMIN` |
-> | Passwords | interactive prompts only, never a hardcoded value |
-
 ## The toolkit at a glance
 
 - 850+ workstations across 10 training poles, centralized under a single Active Directory domain with a 3-level OU tree.
@@ -53,22 +41,16 @@ names the report chapter and PDF page it comes from. Nothing here goes beyond wh
 <picture><source media="(max-width: 600px)" srcset="assets/cmc-terminal-mobile.svg"><img src="assets/cmc-terminal.svg" width="100%" alt="Animated PowerShell terminal running Join-Domain.ps1: DNS set, naming fields entered, machine joined to the domain, time per PC falling from about 20 minutes to under 3 minutes."></picture>
 </div>
 
-## Infrastructure
+## Repo map
 
-- Perimeter on a FortiGate firewall, behind a Cisco core and switches that serve the training poles.
-- Active Directory with GPO deployment. The topology picture below is a general diagram: Wazuh, Zabbix and Proxmox on it are lab / future items, not CMC work described in the report. WSUS is only listed in the report as a future improvement.
-
-<div align="center">
-<picture><source media="(max-width: 600px)" srcset="assets/cmc-network-mobile.svg"><img src="assets/cmc-network.svg" width="100%" alt="Animated network topology: Internet, FortiGate, Cisco core, Active Directory, switches and the 10 training poles. Wazuh, Zabbix and Proxmox on the picture are lab or future items, not CMC work."></picture>
-</div>
-
-## Tech stack
-
-<div align="center">
-<img src="assets/cmc-stack.svg" width="100%" alt="General skills picture. Used at CMC: Windows Server, Active Directory, GPO, PowerShell, FortiGate, Cisco.">
-</div>
-
-Used at CMC: Windows Server, Active Directory, GPO, PowerShell, Fortinet FortiGate, Cisco. The picture above shows my wider skills; items on it that are not in this list (for example Proxmox, Wazuh, Zabbix, Docker) are lab or future, not CMC work.
+| Path | What is in it |
+|---|---|
+| `scripts/` | The eight documented scripts, one job each, each header naming its report chapter |
+| `scripts/ad-deployment/` | The GPO deployment payloads and per-application installers as they were used on the ground (Office 2016, Office 365 removal, GNS3, Packet Tracer, Postman, Power BI, Python, VMware, VS Code, XAMPP, npcap) |
+| `docs/` | Five documents: AD architecture, naming convention, GPO inventory, boot repair, helpdesk |
+| `assets/` | The animated banners and diagrams used on this page (desktop and mobile variants) |
+| `Rapport_Stage_CMC.pdf` | The internship report, French, as submitted and sanitized |
+| `LICENSE` | MIT |
 
 ## What's inside
 
@@ -93,6 +75,23 @@ Used at CMC: Windows Server, Active Directory, GPO, PowerShell, Fortinet FortiGa
 - [`boot-repair.md`](docs/boot-repair.md): Hiren's Boot CD PE boot repair, BIOS lock bypass, utilman swap countermeasures
 - [`helpdesk.md`](docs/helpdesk.md): printers, audiovisual, common incidents, FortiGate introduction
 
+## Infrastructure
+
+- Perimeter on a FortiGate firewall, behind a Cisco core and switches that serve the training poles.
+- Active Directory with GPO deployment. The topology picture below is a general diagram: Wazuh, Zabbix and Proxmox on it are lab / future items, not CMC work described in the report. WSUS is only listed in the report as a future improvement.
+
+<div align="center">
+<picture><source media="(max-width: 600px)" srcset="assets/cmc-network-mobile.svg"><img src="assets/cmc-network.svg" width="100%" alt="Animated network topology: Internet, FortiGate, Cisco core, Active Directory, switches and the 10 training poles. Wazuh, Zabbix and Proxmox on the picture are lab or future items, not CMC work."></picture>
+</div>
+
+## Tech stack
+
+<div align="center">
+<img src="assets/cmc-stack.svg" width="100%" alt="General skills picture. Used at CMC: Windows Server, Active Directory, GPO, PowerShell, FortiGate, Cisco.">
+</div>
+
+Used at CMC: Windows Server, Active Directory, GPO, PowerShell, Fortinet FortiGate, Cisco. The picture above shows my wider skills; items on it that are not in this list (for example Proxmox, Wazuh, Zabbix, Docker) are lab or future, not CMC work.
+
 ## How to test safely
 
 - Test only in a lab VM (or a throwaway test machine). Never run these scripts on a production machine first.
@@ -106,6 +105,23 @@ Used at CMC: Windows Server, Active Directory, GPO, PowerShell, Fortinet FortiGa
 
 - `-WhatIf` covers PowerShell cmdlets. The two external tools (`reagentc.exe` and the HP BIOS utility) are guarded by the same switch in the script.
 - Replace the placeholders (`domain.local`, `192.0.2.10`, `SRV-DC01`, `TECH_ADMIN`) with your lab values first, and type passwords at the prompts only.
+
+## Provenance and sanitization
+
+> **What is real code and what is reconstructed.** In the report, only `Join-Domain.ps1` has its full code (Annex A.1). The other scripts are reconstructed from report text and snippets, and say so in their headers. Test them in a lab before any real use.
+
+> **Note on the PDF.** Rapport_Stage_CMC.pdf is a sanitized copy of the report as submitted. It says 650 workstations and names supervisors. Repo text uses the corrected 850+ workstations, confirmed by the author on 27 Nov 2026. The PDF was left unchanged on purpose.
+
+> **Sanitized for publication.** Every real identifier has been replaced by a
+> placeholder. Adapt them to your own environment before use.
+>
+> | Real data | Placeholder |
+> |-----------|-------------|
+> | Domain name | `domain.local` |
+> | Domain controller IP | `192.0.2.10` (TEST-NET-1) |
+> | Server hostname | `SRV-DC01` |
+> | Account names | `TECH_ADMIN` |
+> | Passwords | interactive prompts only, never a hardcoded value |
 
 ## Highlights of the work
 
@@ -123,6 +139,10 @@ Used at CMC: Windows Server, Active Directory, GPO, PowerShell, Fortinet FortiGa
 ## License
 
 [MIT](LICENSE)
+
+## Other repos
+
+[CSCN S5 timetable](https://github.com/iliassbouchari/cscn) · [cv-v2 portfolio](https://github.com/iliassbouchari/cv-v2) · [Online CV](https://github.com/iliassbouchari/iliassbouchari.github.io) · [Profile](https://github.com/iliassbouchari)
 
 ---
 
