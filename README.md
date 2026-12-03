@@ -41,6 +41,34 @@ names the report chapter and PDF page it comes from. Nothing here goes beyond wh
 <picture><source media="(max-width: 600px)" srcset="assets/cmc-terminal-mobile.svg"><img src="assets/cmc-terminal.svg" width="100%" alt="Animated PowerShell terminal running Join-Domain.ps1: DNS set, naming fields entered, machine joined to the domain, time per PC falling from about 20 minutes to under 3 minutes."></picture>
 </div>
 
+### Visual walkthrough
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce) and (max-width: 640px)" srcset="assets/wabi-motion/domain-join-flow-static-mobile.svg">
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/wabi-motion/domain-join-flow-static.svg">
+  <source media="(max-width: 640px)" srcset="assets/wabi-motion/domain-join-flow-mobile.svg">
+  <img src="assets/wabi-motion/domain-join-flow.svg" width="100%" alt="An abstract four-stage diagram shows DNS, naming, domain join and OU placement. The original WABI character types the domain-join command.">
+</picture>
+
+<details>
+<summary>Two more visual guides</summary>
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce) and (max-width: 640px)" srcset="assets/wabi-motion/gpo-scope-static-mobile.svg">
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/wabi-motion/gpo-scope-static.svg">
+  <source media="(max-width: 640px)" srcset="assets/wabi-motion/gpo-scope-mobile.svg">
+  <img src="assets/wabi-motion/gpo-scope.svg" width="100%" alt="A simplified GPO tree branches from a domain to example OUs and room groups. The original WABI character points out the ou branches.">
+</picture>
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce) and (max-width: 640px)" srcset="assets/wabi-motion/rollout-checklist-static-mobile.svg">
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/wabi-motion/rollout-checklist-static.svg">
+  <source media="(max-width: 640px)" srcset="assets/wabi-motion/rollout-checklist-mobile.svg">
+  <img src="assets/wabi-motion/rollout-checklist.svg" width="100%" alt="A three-stage checklist highlights lab piloting, checking policy and logs, and recording the outcome. The original WABI character checks and gives a thumbs-up.">
+</picture>
+
+</details>
+
 ## Repo map
 
 | Path | What is in it |
